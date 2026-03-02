@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeRepos Revival</title>
+  <meta name="description" content="CodeRepos の文化を、いま Git で再起動する。">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg2: #121a2b;
+      --ink: #eef3ff;
+      --muted: #a4b2d8;
+      --line: #2a3c63;
+      --accent: #48d1b8;
+      --accent2: #ffd166;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #1f2e53 0%, transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, #23304b 0%, transparent 62%),
+        linear-gradient(160deg, var(--bg), var(--bg2));
+      font-family: "Avenir Next", "Hiragino Sans", "Yu Gothic", sans-serif;
+      line-height: 1.7;
+    }
+
+    .wrap {
+      width: min(100% - 2.4rem, var(--max));
+      margin-inline: auto;
+    }
+
+    .hero {
+      min-height: 85vh;
+      display: grid;
+      align-content: center;
+      padding: 4rem 0 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -30% -10%;
+      height: 220px;
+      background: linear-gradient(90deg, rgba(72, 209, 184, 0.08), rgba(255, 209, 102, 0.08));
+      transform: rotate(-3deg);
+      pointer-events: none;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 1rem 0 0.9rem;
+      font-size: clamp(2rem, 5.7vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+    }
+
+    .lead {
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      margin: 0;
+    }
+
+    .cta {
+      margin-top: 1.8rem;
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      color: #09101f;
+      background: linear-gradient(120deg, var(--accent), #8bf2de);
+      border: 0;
+      border-radius: 12px;
+      padding: 0.8rem 1.1rem;
+      font-weight: 700;
+    }
+
+    .btn.alt {
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line);
+    }
+
+    section {
+      padding: 2.2rem 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .card {
+      grid-column: span 12;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.1rem 1rem 1rem;
+      background: rgba(10, 16, 29, 0.5);
+      backdrop-filter: blur(4px);
+    }
+
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      color: var(--accent2);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .timeline {
+      border-left: 2px solid var(--line);
+      margin: 0.4rem 0 0;
+      padding-left: 1rem;
+    }
+
+    .timeline li {
+      margin: 0.6rem 0;
+      color: var(--muted);
+    }
+
+    .timeline b { color: var(--ink); }
+
+    .sources {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .sources a {
+      color: #7fdff2;
+      text-decoration: none;
+    }
+
+    .foot {
+      border-top: 1px solid var(--line);
+      margin-top: 2rem;
+      padding: 1.2rem 0 2.2rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    @media (min-width: 720px) {
+      .card.w4 { grid-column: span 4; }
+      .card.w6 { grid-column: span 6; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">CodeRepos Revival</span>
+      <h1>All Our Code Are Belong To Us.<br>いま、Git で再起動。</h1>
+      <p class="lead">
+        CodeRepos は 2000年代後半の日本の Web 開発文化で、
+        「みんなでコードを持ち寄り、すぐ触り、すぐ磨く」空気を作った共有リポジトリでした。
+        あの文化を、現在の Git ベースで復活させます。
+      </p>
+      <div class="cta">
+        <a class="btn" href="#revival">復活方針を見る</a>
+        <a class="btn alt" href="#history">背景を読む</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="history">
+      <div class="grid">
+        <article class="card w6">
+          <h3>歴史の骨子</h3>
+          <ul class="timeline">
+            <li><b>2007年8月31日頃</b> 共有リポジトリ参加募集が始まり、コミュニティ形成が加速。</li>
+            <li><b>2008-2009年</b> Subversion + Trac + IRC 通知で、日常的な共同開発の場として拡大。</li>
+            <li><b>当時</b> 数百人規模のコミッタ、Perl中心だが多言語の実験コードが混在。</li>
+          </ul>
+        </article>
+        <article class="card w6">
+          <h3>文化の特徴</h3>
+          <p>
+            「プロジェクト所有者だけが触る」ではなく、参加者全体がコードにパッチを当てる前提。
+            IRC へコミットが流れ、興味を持った人が即座に参加する。
+            ルールより速度と善意で成立する、オンライン即興ハッカソン的な空間でした。
+          </p>
+        </article>
+        <article class="card w4">
+          <h3>公開のハードルを下げた</h3>
+          <p>新人でも雑多なスクリプトを置ける「公開の最初の一歩」を作った。</p>
+        </article>
+        <article class="card w4">
+          <h3>学習の場になった</h3>
+          <p>他人のコードを読み、触り、改善提案する流れが日常化していた。</p>
+        </article>
+        <article class="card w4">
+          <h3>派生コミュニティを生んだ</h3>
+          <p>共有リポジトリ型の取り組みや、技術イベント文化へ影響を与えた。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="revival">
+      <div class="grid">
+        <article class="card">
+          <h3>CodeRepos Revival (Git Edition)</h3>
+          <p>
+            目指すのはノスタルジーではなく、文化の再実装です。
+            分散開発の標準である Git を土台に、
+            「高速に公開する」「気軽に直す」「コミュニティで育てる」をもう一度成立させます。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="src">
+      <h2 id="src">Reference Notes</h2>
+      <p class="sources">
+        本ページは当時の記録記事・証言をもとに概要化しています（数値は時点依存）。
+        <br>
+        <a href="https://asiajin.com/blog/2009/01/project-coderepos-all-our-code-are-belong-to-us/" target="_blank" rel="noopener">Asiajin: Project CodeRepos (2009)</a> /
+        <a href="https://daisuke-m.hatenablog.com/entry/20080708/1215521274" target="_blank" rel="noopener">都元ダイスケ氏の運用エピソード (2008)</a> /
+        <a href="https://kakutani.com/20080109.html" target="_blank" rel="noopener">角谷氏: CodeRepos 初期セットアップメモ (2008)</a> /
+        <a href="https://k1low.hatenablog.com/entry/20100609/1276088791" target="_blank" rel="noopener">codecheck.in 終了告知内の回顧 (2010)</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <strong>CodeRepos.org</strong> - Rebooting a shared hacking culture with Git.
+  </footer>
+</body>
+</html>
